@@ -3,7 +3,10 @@ import { Canvas } from "@react-three/fiber";
 import React, { useEffect } from "react";
 import * as THREE from "three";
 
-const TechIcon = ({ model }) => {
+import CanvasLoader from "../../CanvasLoader";
+import { Suspense } from "react";
+
+const Model = ({ model }) => {
   const scene = useGLTF(model.modelPath);
 
   useEffect(() => {
@@ -18,19 +21,26 @@ const TechIcon = ({ model }) => {
     });
   }, [scene]);
 
+  return <primitive object={scene.scene} />;
+};
+
+const TechIcon = ({ model }) => {
+
   return (
     <Canvas>
-      <Environment preset="city" />
-      <Float speed={5.5} floatIntensity={0.9} rotationIntensity={0}>
-        <group
-          scale={model.scale}
-          rotation={model.rotation}
-          position={model.position || [0, 0, 0]}
-        >
-          <primitive object={scene.scene} />
-        </group>
-      </Float>
-      <OrbitControls enableRotate enableZoom={false} />
+      <Suspense fallback={<CanvasLoader />}>
+        <Environment preset="city" />
+        <Float speed={5.5} floatIntensity={0.9} rotationIntensity={0}>
+          <group
+            scale={model.scale}
+            rotation={model.rotation}
+            position={model.position || [0, 0, 0]}
+          >
+            <Model model={model} />
+          </group>
+        </Float>
+        <OrbitControls enableRotate enableZoom={false} />
+      </Suspense>
     </Canvas>
   );
 };

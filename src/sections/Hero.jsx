@@ -40,9 +40,6 @@ const Hero = () => {
 
   return (
     <section className="relative overflow-hidden" id="hero">
-      {/* <div className="absolute top-0 left-0 z-10">
-        <img src="/images/bg.png" alt="background" />
-      </div> */}
       <div className="hero-layout">
         <figure className="absolute inset-0 w-full h-full">
           <div className="hero-3d-layout w-full h-full">
@@ -66,7 +63,6 @@ const Hero = () => {
           </div>
         </div>
       </div>
-      {/* <AnimatedCounter /> */}
     </section>
   );
 };
